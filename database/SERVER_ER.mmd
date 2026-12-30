@@ -1,0 +1,154 @@
+erDiagram
+    annotations {
+        INTEGER id PK
+        INTEGER image_id FK
+        INTEGER revision
+        INTEGER annotator_id FK
+        JSON labelme
+        JSON boxes
+        VARCHAR_40_ created
+    }
+    assets {
+        INTEGER id PK
+        VARCHAR_64_ sha256 UK
+        TEXT path
+        VARCHAR_100_ media_type
+        INTEGER size
+        INTEGER uploader_id FK
+    }
+    audit {
+        INTEGER id PK
+        INTEGER actor_id FK
+        VARCHAR_50_ action
+        INTEGER entity_id
+        VARCHAR_40_ created
+    }
+    categories {
+        INTEGER id PK
+        VARCHAR_80_ name UK
+    }
+    datasets {
+        INTEGER id PK
+        VARCHAR_120_ name
+        TEXT description
+        INTEGER uploader_id FK
+        VARCHAR_40_ created
+    }
+    detections {
+        INTEGER id PK
+        INTEGER frame_id FK
+        VARCHAR_30_ label
+        FLOAT confidence
+        JSON xyxy
+    }
+    frames {
+        INTEGER id PK
+        INTEGER job_id FK
+        VARCHAR_40_ stage
+        INTEGER frame_index
+        INTEGER file_id FK
+        INTEGER width
+        INTEGER height
+        FLOAT inference_ms
+        FLOAT end_to_end_ms
+    }
+    images {
+        INTEGER id PK
+        INTEGER dataset_id FK
+        INTEGER asset_id FK
+        INTEGER uploader_id FK
+        VARCHAR_160_ filename
+        VARCHAR_20_ split
+        INTEGER width
+        INTEGER height
+        INTEGER revision
+        INTEGER claim_user FK
+        INTEGER claim_expires
+    }
+    job_events {
+        INTEGER id PK
+        INTEGER job_id FK
+        VARCHAR_50_ kind
+        JSON payload
+        VARCHAR_40_ created
+    }
+    jobs {
+        INTEGER id PK
+        VARCHAR_30_ kind
+        INTEGER owner_id FK
+        INTEGER model_id FK
+        INTEGER dataset_id FK
+        JSON parameters
+        JSON snapshot
+        VARCHAR_20_ status
+        BOOLEAN stop_requested
+        VARCHAR_40_ created
+        VARCHAR_40_ started
+        VARCHAR_40_ finished
+        INTEGER exit_code
+        TEXT error
+        JSON summary
+    }
+    login_sessions {
+        VARCHAR_64_ digest PK,UK
+        INTEGER user_id FK
+        INTEGER expires
+    }
+    metrics {
+        INTEGER id PK
+        INTEGER job_id FK
+        VARCHAR_30_ stage
+        INTEGER epoch
+        INTEGER batch
+        JSON values
+    }
+    models {
+        INTEGER id PK
+        VARCHAR_160_ name
+        INTEGER asset_id FK
+        VARCHAR_10_ format
+        BOOLEAN int8
+        INTEGER parent_id FK
+        INTEGER job_id FK
+        INTEGER uploader_id FK
+        VARCHAR_40_ created
+    }
+    quantization_reports {
+        INTEGER id PK
+        INTEGER job_id FK,UK
+        JSON report
+    }
+    schema_version {
+        INTEGER id PK
+    }
+    users {
+        INTEGER id PK
+        VARCHAR_80_ username UK
+        TEXT password_hash
+        VARCHAR_20_ role
+        BOOLEAN enabled
+        VARCHAR_40_ created
+    }
+    users ||..o{ annotations : "annotator_id"
+    images ||..o{ annotations : "image_id"
+    users ||..o{ assets : "uploader_id"
+    users ||..o{ audit : "actor_id"
+    users ||..o{ datasets : "uploader_id"
+    frames ||..o{ detections : "frame_id"
+    assets ||..o{ frames : "file_id"
+    jobs ||..o{ frames : "job_id"
+    users |o..o{ images : "claim_user"
+    users ||..o{ images : "uploader_id"
+    assets ||..o{ images : "asset_id"
+    datasets ||..o{ images : "dataset_id"
+    jobs ||..o{ job_events : "job_id"
+    datasets |o..o{ jobs : "dataset_id"
+    models ||..o{ jobs : "model_id"
+    users ||..o{ jobs : "owner_id"
+    users ||..o{ login_sessions : "user_id"
+    jobs ||..o{ metrics : "job_id"
+    users ||..o{ models : "uploader_id"
+    jobs |o..o{ models : "job_id"
+    models |o..o{ models : "parent_id"
+    assets ||..o{ models : "asset_id"
+    jobs ||..o| quantization_reports : "job_id"

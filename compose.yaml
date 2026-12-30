@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: bottle
+      POSTGRES_USER: bottle
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/init_server_env.py first}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bottle -d bottle"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.server
+    environment:
+      BOTTLE_DATABASE_URL: postgresql+psycopg://bottle:${POSTGRES_PASSWORD}@db:5432/bottle
+      BOTTLE_SERVER_DATA: /var/lib/bottle
+    volumes:
+      - server_data:/var/lib/bottle
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres_data:
+  server_data:

@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2050" height="1230" viewBox="0 0 2050 1230">
+<title>Bottle Lab / Server ER</title>
+<style>text{font-family:Consolas,"Microsoft YaHei",monospace;fill:#283b36}.edge{fill:none;stroke:#65877f;stroke-width:1.4;opacity:.48}.node:hover rect{stroke:#c16c45;stroke-width:3}</style>
+<defs><marker id="fk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#65877f"/></marker></defs>
+<rect width="2050" height="1230" fill="#fafaf6"/>
+<text x="40" y="40" font-size="25" font-weight="bold">Bottle Lab / Server ER</text>
+<text x="40" y="72" font-size="14">FK arrows point to referenced keys. PK = primary key; FK = foreign key. Cardinality and unique constraints: companion ER.md.</text>
+<path class="edge" d="M 1270 236 C 1215 236, 425 406, 370 406" marker-end="url(#fk)"><title>annotations.annotator_id → users.id</title></path>
+<path class="edge" d="M 1270 190 C 1215 190, 1245 167, 1190 167" marker-end="url(#fk)"><title>annotations.image_id → images.id</title></path>
+<path class="edge" d="M 450 282 C 395 282, 425 406, 370 406" marker-end="url(#fk)"><title>assets.uploader_id → users.id</title></path>
+<path class="edge" d="M 450 413 C 395 413, 425 406, 370 406" marker-end="url(#fk)"><title>audit.actor_id → users.id</title></path>
+<path class="edge" d="M 450 659 C 395 659, 425 406, 370 406" marker-end="url(#fk)"><title>datasets.uploader_id → users.id</title></path>
+<path class="edge" d="M 1680 190 C 1625 190, 1655 413, 1600 413" marker-end="url(#fk)"><title>detections.frame_id → frames.id</title></path>
+<path class="edge" d="M 1270 505 C 1215 505, 835 167, 780 167" marker-end="url(#fk)"><title>frames.file_id → assets.id</title></path>
+<path class="edge" d="M 1270 436 C 1215 436, 1245 505, 1190 505" marker-end="url(#fk)"><title>frames.job_id → jobs.id</title></path>
+<path class="edge" d="M 860 374 C 805 374, 425 406, 370 406" marker-end="url(#fk)"><title>images.claim_user → users.id</title></path>
+<path class="edge" d="M 860 236 C 805 236, 425 406, 370 406" marker-end="url(#fk)"><title>images.uploader_id → users.id</title></path>
+<path class="edge" d="M 860 213 C 805 213, 835 167, 780 167" marker-end="url(#fk)"><title>images.asset_id → assets.id</title></path>
+<path class="edge" d="M 860 190 C 805 190, 835 590, 780 590" marker-end="url(#fk)"><title>images.dataset_id → datasets.id</title></path>
+<path class="edge" d="M 1270 728 C 1215 728, 1245 505, 1190 505" marker-end="url(#fk)"><title>job_events.job_id → jobs.id</title></path>
+<path class="edge" d="M 860 597 C 805 597, 835 590, 780 590" marker-end="url(#fk)"><title>jobs.dataset_id → datasets.id</title></path>
+<path class="edge" d="M 1190 574 C 1235 574, 1235 935, 1190 935" marker-end="url(#fk)"><title>jobs.model_id → models.id</title></path>
+<path class="edge" d="M 860 551 C 805 551, 425 406, 370 406" marker-end="url(#fk)"><title>jobs.owner_id → users.id</title></path>
+<path class="edge" d="M 450 813 C 395 813, 425 406, 370 406" marker-end="url(#fk)"><title>login_sessions.user_id → users.id</title></path>
+<path class="edge" d="M 1270 928 C 1215 928, 1245 505, 1190 505" marker-end="url(#fk)"><title>metrics.job_id → jobs.id</title></path>
+<path class="edge" d="M 860 1096 C 805 1096, 425 406, 370 406" marker-end="url(#fk)"><title>models.uploader_id → users.id</title></path>
+<path class="edge" d="M 1190 1073 C 1235 1073, 1235 505, 1190 505" marker-end="url(#fk)"><title>models.job_id → jobs.id</title></path>
+<path class="edge" d="M 1190 1050 C 1235 1050, 1235 935, 1190 935" marker-end="url(#fk)"><title>models.parent_id → models.id</title></path>
+<path class="edge" d="M 860 981 C 805 981, 835 167, 780 167" marker-end="url(#fk)"><title>models.asset_id → assets.id</title></path>
+<path class="edge" d="M 1270 1151 C 1215 1151, 1245 505, 1190 505" marker-end="url(#fk)"><title>quantization_reports.job_id → jobs.id</title></path>
+<g class="node">
+<rect x="40" y="110" width="330" height="91" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="40" y="110" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="52" y="134" font-size="17" font-weight="bold">categories</text>
+<text x="52" y="171" font-size="12">PK id : INTEGER</text>
+<text x="52" y="194" font-size="12">name : VARCHAR(80)</text>
+</g>
+<g class="node">
+<rect x="40" y="241" width="330" height="68" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="40" y="241" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="52" y="265" font-size="17" font-weight="bold">schema_version</text>
+<text x="52" y="302" font-size="12">PK id : INTEGER</text>
+</g>
+<g class="node">
+<rect x="40" y="349" width="330" height="183" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="40" y="349" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="52" y="373" font-size="17" font-weight="bold">users</text>
+<text x="52" y="410" font-size="12">PK id : INTEGER</text>
+<text x="52" y="433" font-size="12">username : VARCHAR(80)</text>
+<text x="52" y="456" font-size="12">password_hash : TEXT</text>
+<text x="52" y="479" font-size="12">role : VARCHAR(20)</text>
+<text x="52" y="502" font-size="12">enabled : BOOLEAN</text>
+<text x="52" y="525" font-size="12">created : VARCHAR(40)</text>
+</g>
+<g class="node">
+<rect x="450" y="110" width="330" height="183" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="450" y="110" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="462" y="134" font-size="17" font-weight="bold">assets</text>
+<text x="462" y="171" font-size="12">PK id : INTEGER</text>
+<text x="462" y="194" font-size="12">sha256 : VARCHAR(64)</text>
+<text x="462" y="217" font-size="12">path : TEXT</text>
+<text x="462" y="240" font-size="12">media_type : VARCHAR(100)</text>
+<text x="462" y="263" font-size="12">size : INTEGER</text>
+<text x="462" y="286" font-size="12">FK uploader_id : INTEGER</text>
+</g>
+<g class="node">
+<rect x="450" y="333" width="330" height="160" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="450" y="333" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="462" y="357" font-size="17" font-weight="bold">audit</text>
+<text x="462" y="394" font-size="12">PK id : INTEGER</text>
+<text x="462" y="417" font-size="12">FK actor_id : INTEGER</text>
+<text x="462" y="440" font-size="12">action : VARCHAR(50)</text>
+<text x="462" y="463" font-size="12">entity_id : INTEGER</text>
+<text x="462" y="486" font-size="12">created : VARCHAR(40)</text>
+</g>
+<g class="node">
+<rect x="450" y="533" width="330" height="160" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="450" y="533" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="462" y="557" font-size="17" font-weight="bold">datasets</text>
+<text x="462" y="594" font-size="12">PK id : INTEGER</text>
+<text x="462" y="617" font-size="12">name : VARCHAR(120)</text>
+<text x="462" y="640" font-size="12">description : TEXT</text>
+<text x="462" y="663" font-size="12">FK uploader_id : INTEGER</text>
+<text x="462" y="686" font-size="12">created : VARCHAR(40)</text>
+</g>
+<g class="node">
+<rect x="450" y="733" width="330" height="114" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="450" y="733" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="462" y="757" font-size="17" font-weight="bold">login_sessions</text>
+<text x="462" y="794" font-size="12">PK digest : VARCHAR(64)</text>
+<text x="462" y="817" font-size="12">FK user_id : INTEGER</text>
+<text x="462" y="840" font-size="12">expires : INTEGER</text>
+</g>
+<g class="node">
+<rect x="860" y="110" width="330" height="298" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="860" y="110" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="872" y="134" font-size="17" font-weight="bold">images</text>
+<text x="872" y="171" font-size="12">PK id : INTEGER</text>
+<text x="872" y="194" font-size="12">FK dataset_id : INTEGER</text>
+<text x="872" y="217" font-size="12">FK asset_id : INTEGER</text>
+<text x="872" y="240" font-size="12">FK uploader_id : INTEGER</text>
+<text x="872" y="263" font-size="12">filename : VARCHAR(160)</text>
+<text x="872" y="286" font-size="12">split : VARCHAR(20)</text>
+<text x="872" y="309" font-size="12">width : INTEGER</text>
+<text x="872" y="332" font-size="12">height : INTEGER</text>
+<text x="872" y="355" font-size="12">revision : INTEGER</text>
+<text x="872" y="378" font-size="12">FK claim_user : INTEGER</text>
+<text x="872" y="401" font-size="12">claim_expires : INTEGER</text>
+</g>
+<g class="node">
+<rect x="860" y="448" width="330" height="390" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="860" y="448" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="872" y="472" font-size="17" font-weight="bold">jobs</text>
+<text x="872" y="509" font-size="12">PK id : INTEGER</text>
+<text x="872" y="532" font-size="12">kind : VARCHAR(30)</text>
+<text x="872" y="555" font-size="12">FK owner_id : INTEGER</text>
+<text x="872" y="578" font-size="12">FK model_id : INTEGER</text>
+<text x="872" y="601" font-size="12">FK dataset_id : INTEGER</text>
+<text x="872" y="624" font-size="12">parameters : JSON</text>
+<text x="872" y="647" font-size="12">snapshot : JSON</text>
+<text x="872" y="670" font-size="12">status : VARCHAR(20)</text>
+<text x="872" y="693" font-size="12">stop_requested : BOOLEAN</text>
+<text x="872" y="716" font-size="12">created : VARCHAR(40)</text>
+<text x="872" y="739" font-size="12">started : VARCHAR(40)</text>
+<text x="872" y="762" font-size="12">finished : VARCHAR(40)</text>
+<text x="872" y="785" font-size="12">exit_code : INTEGER</text>
+<text x="872" y="808" font-size="12">error : TEXT</text>
+<text x="872" y="831" font-size="12">summary : JSON</text>
+</g>
+<g class="node">
+<rect x="860" y="878" width="330" height="252" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="860" y="878" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="872" y="902" font-size="17" font-weight="bold">models</text>
+<text x="872" y="939" font-size="12">PK id : INTEGER</text>
+<text x="872" y="962" font-size="12">name : VARCHAR(160)</text>
+<text x="872" y="985" font-size="12">FK asset_id : INTEGER</text>
+<text x="872" y="1008" font-size="12">format : VARCHAR(10)</text>
+<text x="872" y="1031" font-size="12">int8 : BOOLEAN</text>
+<text x="872" y="1054" font-size="12">FK parent_id : INTEGER</text>
+<text x="872" y="1077" font-size="12">FK job_id : INTEGER</text>
+<text x="872" y="1100" font-size="12">FK uploader_id : INTEGER</text>
+<text x="872" y="1123" font-size="12">created : VARCHAR(40)</text>
+</g>
+<g class="node">
+<rect x="1270" y="110" width="330" height="206" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="1270" y="110" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="1282" y="134" font-size="17" font-weight="bold">annotations</text>
+<text x="1282" y="171" font-size="12">PK id : INTEGER</text>
+<text x="1282" y="194" font-size="12">FK image_id : INTEGER</text>
+<text x="1282" y="217" font-size="12">revision : INTEGER</text>
+<text x="1282" y="240" font-size="12">FK annotator_id : INTEGER</text>
+<text x="1282" y="263" font-size="12">labelme : JSON</text>
+<text x="1282" y="286" font-size="12">boxes : JSON</text>
+<text x="1282" y="309" font-size="12">created : VARCHAR(40)</text>
+</g>
+<g class="node">
+<rect x="1270" y="356" width="330" height="252" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="1270" y="356" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="1282" y="380" font-size="17" font-weight="bold">frames</text>
+<text x="1282" y="417" font-size="12">PK id : INTEGER</text>
+<text x="1282" y="440" font-size="12">FK job_id : INTEGER</text>
+<text x="1282" y="463" font-size="12">stage : VARCHAR(40)</text>
+<text x="1282" y="486" font-size="12">frame_index : INTEGER</text>
+<text x="1282" y="509" font-size="12">FK file_id : INTEGER</text>
+<text x="1282" y="532" font-size="12">width : INTEGER</text>
+<text x="1282" y="555" font-size="12">height : INTEGER</text>
+<text x="1282" y="578" font-size="12">inference_ms : FLOAT</text>
+<text x="1282" y="601" font-size="12">end_to_end_ms : FLOAT</text>
+</g>
+<g class="node">
+<rect x="1270" y="648" width="330" height="160" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="1270" y="648" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="1282" y="672" font-size="17" font-weight="bold">job_events</text>
+<text x="1282" y="709" font-size="12">PK id : INTEGER</text>
+<text x="1282" y="732" font-size="12">FK job_id : INTEGER</text>
+<text x="1282" y="755" font-size="12">kind : VARCHAR(50)</text>
+<text x="1282" y="778" font-size="12">payload : JSON</text>
+<text x="1282" y="801" font-size="12">created : VARCHAR(40)</text>
+</g>
+<g class="node">
+<rect x="1270" y="848" width="330" height="183" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="1270" y="848" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="1282" y="872" font-size="17" font-weight="bold">metrics</text>
+<text x="1282" y="909" font-size="12">PK id : INTEGER</text>
+<text x="1282" y="932" font-size="12">FK job_id : INTEGER</text>
+<text x="1282" y="955" font-size="12">stage : VARCHAR(30)</text>
+<text x="1282" y="978" font-size="12">epoch : INTEGER</text>
+<text x="1282" y="1001" font-size="12">batch : INTEGER</text>
+<text x="1282" y="1024" font-size="12">values : JSON</text>
+</g>
+<g class="node">
+<rect x="1270" y="1071" width="330" height="114" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="1270" y="1071" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="1282" y="1095" font-size="17" font-weight="bold">quantization_reports</text>
+<text x="1282" y="1132" font-size="12">PK id : INTEGER</text>
+<text x="1282" y="1155" font-size="12">FK job_id : INTEGER</text>
+<text x="1282" y="1178" font-size="12">report : JSON</text>
+</g>
+<g class="node">
+<rect x="1680" y="110" width="330" height="160" rx="6" fill="white" stroke="#9daf9d"/>
+<rect x="1680" y="110" width="330" height="35" rx="6" fill="#dfeadb" stroke="none"/>
+<text x="1692" y="134" font-size="17" font-weight="bold">detections</text>
+<text x="1692" y="171" font-size="12">PK id : INTEGER</text>
+<text x="1692" y="194" font-size="12">FK frame_id : INTEGER</text>
+<text x="1692" y="217" font-size="12">label : VARCHAR(30)</text>
+<text x="1692" y="240" font-size="12">confidence : FLOAT</text>
+<text x="1692" y="263" font-size="12">xyxy : JSON</text>
+</g>
+</svg>
